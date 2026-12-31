@@ -5,48 +5,189 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ميمي الملكة 👑</title>
 <style>
+
 *{box-sizing:border-box}
+:root{color-scheme:light}
 body{
-  margin:0;min-height:100vh;display:grid;place-items:center;
-  padding:20px;font-family:Tahoma,Arial,sans-serif;color:#16456b;
-  background:radial-gradient(circle at 15% 15%,#fff,transparent 35%),
-  linear-gradient(145deg,#b9edff,#72c8ff,#e0f5ff);
+ margin:0;min-height:100vh;display:grid;place-items:center;
+ padding:22px;font-family:Tahoma,Arial,sans-serif;color:#174d70;
+ background:
+ radial-gradient(circle at 15% 15%,#fff 0,transparent 30%),
+ radial-gradient(circle at 85% 80%,#fff 0,transparent 25%),
+ linear-gradient(135deg,#dff7ff,#91d9ff,#c7edff);
+ overflow-x:hidden;
 }
+body:before,body:after{
+ content:"";position:fixed;border-radius:50%;pointer-events:none;
+ filter:blur(2px);background:#ffffff65;
+ animation:float 7s ease-in-out infinite;
+}
+body:before{width:180px;height:180px;top:5%;right:5%}
+body:after{width:120px;height:120px;bottom:7%;left:6%;animation-delay:2s}
+@keyframes float{50%{transform:translateY(-22px) translateX(10px)}}
 main{
-  width:min(100%,440px);padding:28px 20px;text-align:center;
-  background:#ffffff80;border:1px solid white;border-radius:30px;
-  box-shadow:0 18px 50px #2677aa35;backdrop-filter:blur(18px);
+ position:relative;width:min(100%,450px);padding:30px 22px;
+ text-align:center;background:#ffffff75;
+ border:1px solid #ffffffd9;border-radius:32px;
+ box-shadow:0 25px 70px #2677aa35,inset 0 1px 1px #fff;
+ backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
 }
-.crown{font-size:64px;animation:float 3s ease-in-out infinite}
-@keyframes float{50%{transform:translateY(-9px)}}
-h1{color:#12609a;font-size:36px;margin:10px 0}
-p{line-height:1.8}
+.crown{
+ font-size:65px;filter:drop-shadow(0 8px 12px #4ca9df55);
+ animation:float 3s ease-in-out infinite
+}
+h1{color:#1479b5;font-size:38px;margin:8px 0}
+h2{color:#167db7;margin:15px 0}
+p{line-height:1.9;color:#427b9c}
 textarea,input{
-  width:100%;padding:15px;border:1px solid white;
-  border-radius:16px;background:#ffffffc9;
-  font:inherit;color:#16456b;margin:6px 0;
+ width:100%;padding:16px;border:1px solid #fff;
+ border-radius:19px;background:#ffffffc9;
+ font:inherit;color:#174d70;margin:8px 0;
+ outline:none;box-shadow:inset 0 2px 8px #5aa8d512;
 }
-textarea{min-height:140px;resize:vertical}
+textarea{min-height:145px;resize:vertical}
+textarea:focus,input:focus{
+ border-color:#65c5f5;box-shadow:0 0 0 4px #78d0ff30
+}
 button{
-  width:100%;padding:14px;margin-top:10px;border:0;
-  border-radius:16px;background:linear-gradient(135deg,#48b8ff,#1685d5);
-  color:white;font:bold 17px Tahoma;cursor:pointer;
+ width:100%;padding:15px;margin-top:12px;border:0;
+ border-radius:18px;
+ background:linear-gradient(135deg,#70d3ff,#168bd1);
+ color:white;font:bold 17px Tahoma;cursor:pointer;
+ box-shadow:0 9px 22px #168bd13b;
+ transition:transform .2s,box-shadow .2s;
 }
+button:active{transform:scale(.97)}
+button:hover{box-shadow:0 12px 27px #168bd155}
 button:disabled{opacity:.6}
-.link{background:transparent;color:#175c8a;font-size:14px}
+.link{background:#ffffff70;color:#176b9e;box-shadow:none;font-size:14px}
 .msg{
-  background:#ffffffaa;border-radius:14px;padding:14px;
-  margin:10px 0;text-align:right;white-space:pre-wrap;
-  overflow-wrap:anywhere;
+ background:#ffffffb8;border:1px solid #fff;border-radius:17px;
+ padding:15px;margin:12px 0;text-align:right;
+ white-space:pre-wrap;overflow-wrap:anywhere;
+ box-shadow:0 6px 18px #2677aa12;
 }
-#status{min-height:24px}
+#count{display:block;text-align:left;color:#5289a8}
+#status{min-height:24px;color:#167db7;font-size:14px}
 [hidden]{display:none!important}
+
+
+/* MIMI KAWAII THEME */
+main{
+ background:linear-gradient(145deg,#ffffffc9,#eaf9ffb8,#fff0f8a8);
+ border:2px solid #ffffff;
+ box-shadow:0 25px 65px #69bce944,
+ inset 0 2px 8px #fff;
+}
+h1{
+ background:linear-gradient(90deg,#168bd1,#ee8fbd);
+ -webkit-background-clip:text;
+ background-clip:text;
+ color:transparent;
+ letter-spacing:2px;
+}
+.kitty{
+ width:130px;height:112px;margin:0 auto 12px;
+ position:relative;animation:kittyfloat 3s ease-in-out infinite;
+}
+@keyframes kittyfloat{
+ 50%{transform:translateY(-8px) rotate(2deg)}
+}
+.kitty-face{
+ position:absolute;bottom:3px;left:17px;
+ width:96px;height:78px;background:#fff;
+ border:2px solid #f6c8df;border-radius:48% 48% 45% 45%;
+ box-shadow:0 9px 20px #e8a9cf40;
+}
+.kitty-face:before,.kitty-face:after{
+ content:"";position:absolute;top:-13px;
+ width:33px;height:35px;background:#fff;
+ border:2px solid #f6c8df;z-index:-1;
+}
+.kitty-face:before{
+ left:1px;transform:rotate(-25deg);
+ border-radius:8px 25px 3px 20px;
+}
+.kitty-face:after{
+ right:1px;transform:rotate(25deg);
+ border-radius:25px 8px 20px 3px;
+}
+.kitty-eye{
+ position:absolute;top:32px;width:7px;height:10px;
+ background:#40546a;border-radius:50%;
+}
+.kitty-eye.left{left:25px}
+.kitty-eye.right{right:25px}
+.kitty-nose{
+ position:absolute;top:45px;left:45px;
+ width:7px;height:5px;background:#ef9cbd;border-radius:50%;
+}
+.kitty-bow{
+ position:absolute;z-index:3;top:0;right:5px;
+ width:43px;height:28px;transform:rotate(-12deg);
+}
+.kitty-bow i,.kitty-bow b{
+ position:absolute;top:2px;width:21px;height:22px;
+ background:#ff8fbd;border:2px solid #ed72a6;
+}
+.kitty-bow i{left:0;border-radius:80% 30% 70% 30%;transform:rotate(-20deg)}
+.kitty-bow b{right:0;border-radius:30% 80% 30% 70%;transform:rotate(20deg)}
+.kitty-bow em{
+ position:absolute;left:17px;top:8px;width:10px;height:10px;
+ border-radius:50%;background:#ffcae0;border:1px solid #ed72a6;
+}
+.whiskers{
+ position:absolute;top:48px;width:19px;height:1px;
+ background:#d7a3bd;
+}
+.whiskers.left{left:2px;transform:rotate(12deg)}
+.whiskers.right{right:2px;transform:rotate(-12deg)}
+textarea,input{
+ border:1px solid #f5d7e8;
+ background:#ffffffdb;
+ box-shadow:0 4px 15px #8ac9e51a;
+}
+button{
+ background:linear-gradient(120deg,#6acfff,#78b9f8,#f19bc7);
+ box-shadow:0 9px 22px #82bfe855;
+}
+.msg{
+ border:1px solid #f5d8e9;
+ background:linear-gradient(135deg,#fff,#f0faff);
+ box-shadow:0 7px 20px #9acde52b;
+}
+.link{
+ background:#ffffffa8;
+ border:1px solid #fff;
+}
+#status{font-weight:bold}
+\n
+.burst{
+ position:fixed;z-index:9999;pointer-events:none;
+ left:var(--x);top:var(--y);font-size:var(--size);
+ animation:bow-pop 1.7s ease-out forwards;
+}
+@keyframes bow-pop{
+ 0%{opacity:0;transform:translate(-50%,-50%) scale(.2) rotate(0deg)}
+ 15%{opacity:1}
+ 100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.4) rotate(var(--rot))}
+}
+
 </style>
 </head>
 <body>
 <main>
-  <div class="crown">👑</div>
-  <h1>ميمي الملكة</h1>
+  <div class="kitty" aria-label="قطة لطيفة">
+      <div class="kitty-bow"><i></i><b></b><em></em></div>
+      <div class="kitty-face">
+        <span class="kitty-eye left"></span>
+        <span class="kitty-eye right"></span>
+        <span class="kitty-nose"></span>
+        <span class="whiskers left"></span>
+        <span class="whiskers right"></span>
+      </div>
+    </div>
+  <h1>ميمي الملكة</h1><p>🎀 عالمك الصغير من الرسائل الجميلة 🩵</p>
 
   <section id="visitor">
     <p>عندك رسالة لميمي؟ 💌<br>اكتبها بدون اسمك</p>
@@ -109,6 +250,27 @@ function show(page){
   status("");
 }
 
+
+function celebrate(){
+ const items=["🎀","💗","🩵","✨","💕","🌸","💖","⭐","🫧"];
+ const rect=$("send").getBoundingClientRect();
+ const x=rect.left+rect.width/2;
+ const y=rect.top+rect.height/2;
+ for(let i=0;i<42;i++){
+  const el=document.createElement("span");
+  el.className="burst";
+  el.textContent=items[Math.floor(Math.random()*items.length)];
+  el.style.setProperty("--x",x+"px");
+  el.style.setProperty("--y",y+"px");
+  el.style.setProperty("--dx",(Math.random()*420-210)+"px");
+  el.style.setProperty("--dy",(Math.random()*-430-40)+"px");
+  el.style.setProperty("--rot",(Math.random()*500-250)+"deg");
+  el.style.setProperty("--size",(18+Math.random()*23)+"px");
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),1800);
+ }
+}
+
 $("message").oninput=()=>{
   $("count").textContent=$("message").value.length+" / 1000";
 };
@@ -120,6 +282,7 @@ $("messageForm").onsubmit=async e=>{
   $("send").disabled=true;
   status("جاري الإرسال...");
   try{
+    celebrate();
     await addDoc(collection(db,"messages"),{
       text,createdAt:serverTimestamp()
     });
