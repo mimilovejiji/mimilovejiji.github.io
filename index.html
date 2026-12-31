@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ميمي الملكة 👑</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;min-height:100vh;display:grid;place-items:center;
+  padding:20px;font-family:Tahoma,Arial,sans-serif;color:#16456b;
+  background:radial-gradient(circle at 15% 15%,#fff,transparent 35%),
+  linear-gradient(145deg,#b9edff,#72c8ff,#e0f5ff);
+}
+main{
+  width:min(100%,440px);padding:28px 20px;text-align:center;
+  background:#ffffff80;border:1px solid white;border-radius:30px;
+  box-shadow:0 18px 50px #2677aa35;backdrop-filter:blur(18px);
+}
+.crown{font-size:64px;animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-9px)}}
+h1{color:#12609a;font-size:36px;margin:10px 0}
+p{line-height:1.8}
+textarea,input{
+  width:100%;padding:15px;border:1px solid white;
+  border-radius:16px;background:#ffffffc9;
+  font:inherit;color:#16456b;margin:6px 0;
+}
+textarea{min-height:140px;resize:vertical}
+button{
+  width:100%;padding:14px;margin-top:10px;border:0;
+  border-radius:16px;background:linear-gradient(135deg,#48b8ff,#1685d5);
+  color:white;font:bold 17px Tahoma;cursor:pointer;
+}
+button:disabled{opacity:.6}
+.link{background:transparent;color:#175c8a;font-size:14px}
+.msg{
+  background:#ffffffaa;border-radius:14px;padding:14px;
+  margin:10px 0;text-align:right;white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+#status{min-height:24px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <div class="crown">👑</div>
+  <h1>ميمي الملكة</h1>
+
+  <section id="visitor">
+    <p>عندك رسالة لميمي؟ 💌<br>اكتبها بدون اسمك</p>
+    <form id="messageForm">
+      <textarea id="message" maxlength="1000"
+        placeholder="اكتب رسالتك هنا..." required></textarea>
+      <small id="count">0 / 1000</small>
+      <button id="send">إرسال الرسالة 🩵</button>
+    </form>
+  </section>
+
+  <section id="login" hidden>
+    <h2>دخول ميمي 🔐</h2>
+    <form id="loginForm">
+      <input id="email" type="email" placeholder="الإيميل" required>
+      <input id="password" type="password" placeholder="كلمة المرور" required>
+      <button>تسجيل الدخول</button>
+    </form>
+  </section>
+
+  <section id="inbox" hidden>
+    <h2>رسائل ميمي 💌</h2>
+    <button id="refresh">تحديث الرسائل</button>
+    <div id="messages"></div>
+    <button id="logout">تسجيل الخروج</button>
+  </section>
+
+  <p id="status" role="status"></p>
+  <button class="link" id="openLogin">دخول ميمي</button>
+  <button class="link" id="back" hidden>العودة</button>
+</main>
+
+<script type="module">
+import {initializeApp} from
+"https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+import {getFirestore,collection,addDoc,serverTimestamp,getDocs,query,orderBy,limit}
+from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+import {getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged}
+from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
+const app=initializeApp({
+  apiKey:"AIzaSyCAuz6qQw8gGmgV_6a0w3ngEX0qhzWbg4s",
+  authDomain:"mimi-queen-99f3a.firebaseapp.com",
+  projectId:"mimi-queen-99f3a",
+  storageBucket:"mimi-queen-99f3a.firebasestorage.app",
+  messagingSenderId:"668512271781",
+  appId:"1:668512271781:web:f307579b80f45e1c6efc4c"
+});
+
+const db=getFirestore(app),auth=getAuth(app);
+const $=id=>document.getElementById(id);
+const owner="duAOjlHKWwVknUG1Fhz9kNJAA1Z2";
+const status=t=>$("status").textContent=t;
+
+function show(page){
+  for(const id of ["visitor","login","inbox"])
+    $(id).hidden=id!==page;
+  $("openLogin").hidden=page!=="visitor";
+  $("back").hidden=page!=="login";
+  status("");
+}
+
+$("message").oninput=()=>{
+  $("count").textContent=$("message").value.length+" / 1000";
+};
+
+$("messageForm").onsubmit=async e=>{
+  e.preventDefault();
+  const text=$("message").value.trim();
+  if(!text)return;
+  $("send").disabled=true;
+  status("جاري الإرسال...");
+  try{
+    await addDoc(collection(db,"messages"),{
+      text,createdAt:serverTimestamp()
+    });
+    $("messageForm").reset();
+    $("count").textContent="0 / 1000";
+    status("تم إرسال رسالتك لميمي 🩵");
+  }catch(err){
+    status("تعذر الإرسال، جرّب مرة ثانية.");
+  }finally{
+    $("send").disabled=false;
+  }
+};
+
+async function load(){
+  $("messages").replaceChildren();
+  status("جاري تحميل الرسائل...");
+  try{
+    const snap=await getDocs(query(
+      collection(db,"messages"),orderBy("createdAt","desc"),limit(100)
+    ));
+    snap.forEach(doc=>{
+      const el=document.createElement("div");
+      el.className="msg";
+      el.textContent=doc.data().text;
+      $("messages").appendChild(el);
+    });
+    status(snap.empty?"ما وصلتك رسائل للحين":"");
+  }catch(err){status("تعذر تحميل الرسائل.");}
+}
+
+$("openLogin").onclick=()=>show("login");
+$("back").onclick=()=>show("visitor");
+$("refresh").onclick=load;
+$("logout").onclick=()=>signOut(auth);
+
+$("loginForm").onsubmit=async e=>{
+  e.preventDefault();
+  try{
+    await signInWithEmailAndPassword(auth,$("email").value,$("password").value);
+    $("loginForm").reset();
+  }catch(err){status("تأكد من الإيميل وكلمة المرور.");}
+};
+
+onAuthStateChanged(auth,async user=>{
+  if(user && user.uid===owner){
+    show("inbox");
+    await load();
+  }else{
+    show("visitor");
+    if(user){await signOut(auth);status("هذا الحساب غير مصرح له.");}
+  }
+});
+</script>
+</body>
+</html>
