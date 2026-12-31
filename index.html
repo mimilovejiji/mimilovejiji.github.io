@@ -173,7 +173,53 @@ button{
  100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.4) rotate(var(--rot))}
 }
 
-</style>
+
+/* MIMI SECRET LETTER CARDS */
+body{
+ background:
+ radial-gradient(circle at 10% 15%,#fff 0 3%,transparent 25%),
+ radial-gradient(circle at 90% 85%,#ffe0ef 0 3%,transparent 25%),
+ linear-gradient(145deg,#fff0f6,#f4e8ff,#e5f7ff);
+ color:#805477;
+}
+main{
+ background:linear-gradient(145deg,#ffffffed,#fff0f8e8,#f4edffed);
+ border:2px solid white;
+ box-shadow:0 25px 70px #d99bc855,inset 0 2px 8px white;
+}
+h2{color:#d66da5}
+p{color:#986b91}
+button{
+ background:linear-gradient(120deg,#ffacd0,#d9b4ff,#a8dcff);
+ color:#fff;
+}
+.letter-list{display:grid;gap:15px;margin-top:18px}
+.letter-card{
+ width:100%;margin:0;padding:0;overflow:hidden;
+ border:2px solid #fff;background:linear-gradient(145deg,#fff7fb,#f7efff);
+ border-radius:23px;color:#a85e91;
+ box-shadow:0 9px 22px #d99bc833;
+ cursor:pointer;text-align:center;
+}
+.letter-cover{padding:19px 12px;position:relative}
+.letter-cover .gift{font-size:43px;display:block;margin-bottom:7px}
+.letter-cover strong{font-size:16px}
+.letter-cover small{display:block;margin-top:6px;color:#bd8aaf}
+.letter-content{
+ display:none;text-align:right;white-space:pre-wrap;overflow-wrap:anywhere;
+ padding:18px;background:#fff;border-top:1px dashed #e9afd0;
+ color:#795575;line-height:2;font-size:15px;
+}
+.letter-card.open .letter-content{display:block;animation:letterOpen .4s ease}
+.letter-card.open .letter-cover{background:#ffeaf4}
+@keyframes letterOpen{
+ from{opacity:0;transform:translateY(-8px)}
+ to{opacity:1;transform:translateY(0)}
+}
+.letter-cover:after{
+ content:"🎀";position:absolute;left:14px;top:12px;font-size:20px;
+}
+\n</style>
 </head>
 <body>
 <main>
@@ -296,21 +342,56 @@ $("messageForm").onsubmit=async e=>{
   }
 };
 
+
 async function load(){
   $("messages").replaceChildren();
-  status("جاري تحميل الرسائل...");
+  $("messages").className="letter-list";
+  status("جاري تجهيز هدايا ميمي...");
   try{
     const snap=await getDocs(query(
       collection(db,"messages"),orderBy("createdAt","desc"),limit(100)
     ));
-    snap.forEach(doc=>{
-      const el=document.createElement("div");
-      el.className="msg";
-      el.textContent=doc.data().text;
-      $("messages").appendChild(el);
+
+    snap.forEach((doc,index)=>{
+      const card=document.createElement("button");
+      card.type="button";
+      card.className="letter-card";
+
+      const cover=document.createElement("div");
+      cover.className="letter-cover";
+
+      const gift=document.createElement("span");
+      gift.className="gift";
+      gift.textContent="💌";
+
+      const title=document.createElement("strong");
+      title.textContent="رسالة سرية لميمي";
+
+      const hint=document.createElement("small");
+      hint.textContent="اضغطي هنا لفتح الهدية 🎀";
+
+      cover.append(gift,title,hint);
+
+      const content=document.createElement("div");
+      content.className="letter-content";
+      content.textContent=doc.data().text;
+
+      card.append(cover,content);
+      card.addEventListener("click",()=>{
+        card.classList.toggle("open");
+        hint.textContent=card.classList.contains("open")
+          ?"اضغطي لإغلاق الرسالة 💗"
+          :"اضغطي هنا لفتح الهدية 🎀";
+        if(card.classList.contains("open")) celebrate();
+      });
+
+      $("messages").appendChild(card);
     });
-    status(snap.empty?"ما وصلتك رسائل للحين":"");
-  }catch(err){status("تعذر تحميل الرسائل.");}
+
+    status(snap.empty?"ما وصلتك رسائل للحين 💗":"عندك "+snap.size+" هدية ورسالة 🎀");
+  }catch(err){
+    status("تعذر تحميل الرسائل.");
+  }
 }
 
 $("openLogin").onclick=()=>show("login");
